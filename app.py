@@ -151,7 +151,8 @@ elif page == "Skill-gap analysis":
 elif page == "4-week roadmap":
     st.subheader("Your four-week learning roadmap")
     st.write("Use each week to learn, build, validate and share one small piece of work.")
-    gap_df, _ = calculate_skill_gaps(track, level, st.session_state.get(f"ratings_{track}", {}))
+    default_ratings = {skill: 2 for skill, _, _ in TRACKS[track]}
+    gap_df, _ = calculate_skill_gaps(track, level, st.session_state.get(f"ratings_{track}", default_ratings))
     priorities = [row["Competency"] for _, row in gap_df.head(3).iterrows() if row["Gap"] > 0]
     if priorities:
         st.info("Consider focusing your practical tasks on: " + ", ".join(priorities))
