@@ -78,7 +78,7 @@ def review_resume(raw_text: str) -> dict:
     lower = safe_text.lower()
     sections = [section for section in SECTIONS if re.search(rf"\b{section}\b", lower)]
     keywords = [word for word in KEYWORDS if word in lower]
-    bullets = [line.strip() for line in safe_text.splitlines() if line.strip().startswith(("-", "â€¢", "*"))]
+    bullets = [line.strip() for line in safe_text.splitlines() if line.strip().startswith(("-", "•", "*"))]
     score = round((len(sections) / len(SECTIONS) * 40) + (len(keywords) / len(KEYWORDS) * 35) + (min(len(bullets), 5) / 5 * 25))
     feedback = []
     missing = [section.title() for section in SECTIONS if section not in sections]
@@ -98,10 +98,10 @@ def review_resume(raw_text: str) -> dict:
 
 def main():
     """Render the Streamlit pages when this file is run as an app."""
-    st.set_page_config(page_title="Pathwise | Career Coach", page_icon="ðŸ§­", layout="wide")
+    st.set_page_config(page_title="Pathwise | Career Coach", page_icon="🧭", layout="wide")
 
     with st.sidebar:
-        st.title("ðŸ§­ Pathwise")
+        st.title("🧭 Pathwise")
         st.caption("Career planning for engineers")
         page = st.radio("Navigate", ["Overview", "Skill assessment", "Skill-gap analysis", "4-week roadmap", "Resume review", "Salary & progression"])
         st.divider()
@@ -109,13 +109,13 @@ def main():
         level = st.selectbox("Target level", list(LEVELS))
         st.caption("Benchmarks are sample learning targets, not official standards.")
 
-    st.title("ðŸ§­ Pathwise")
+    st.title("🧭 Pathwise")
     st.caption("Explore a career track, assess your skills and turn gaps into practical next steps.")
     st.info("Educational project: scoring and resume checks use transparent local rules. No AI model or live ATS is connected. Salary examples are illustrative US estimates, not live market data.")
 
     if page == "Overview":
         st.subheader("Your career planning dashboard")
-        st.write(f"Selected path: **{track} Â· {level}**. Start by rating your skills, then use the gap analysis to choose what to practise.")
+        st.write(f"Selected path: **{track} · {level}**. Start by rating your skills, then use the gap analysis to choose what to practise.")
         ratings = st.session_state.get(f"ratings_{track}", {skill: 2 for skill, _, _ in TRACKS[track]})
         gap_df, readiness = calculate_skill_gaps(track, level, ratings)
         a, b, c = st.columns(3)
@@ -145,12 +145,12 @@ def main():
         first.metric("Readiness score", f"{readiness}%")
         second.metric("Skills assessed", len(df))
         third.metric("Priority gaps", int((df["Gap"] > 0).sum()))
-        st.caption("Readiness = weighted sum of your ratings capped at each benchmark Ã· weighted sum of benchmarks. Every skill weight and benchmark is shown below.")
+        st.caption("Readiness = weighted sum of your ratings capped at each benchmark ÷ weighted sum of benchmarks. Every skill weight and benchmark is shown below.")
         st.dataframe(df[["Competency", "Your rating", "Benchmark", "Weight", "Gap", "Gap %", "Weighted gap"]], width="stretch", hide_index=True)
         st.bar_chart(df.set_index("Competency")[["Your rating", "Benchmark"]])
         st.markdown("**Top three priorities**")
         for _, row in df.head(3).iterrows():
-            st.write(f"- **{row['Competency']}** â€” gap {int(row['Gap'])} level(s), weighted priority {row['Weighted gap']}.")
+            st.write(f"- **{row['Competency']}** — gap {int(row['Gap'])} level(s), weighted priority {row['Weighted gap']}.")
 
     elif page == "4-week roadmap":
         st.subheader("Your four-week learning roadmap")
@@ -161,7 +161,7 @@ def main():
         if priorities:
             st.info("Consider focusing your practical tasks on: " + ", ".join(priorities))
         for week, (phase, task, resource) in enumerate(ROADMAP[track], start=1):
-            with st.expander(f"Week {week} Â· {phase}", expanded=week == 1):
+            with st.expander(f"Week {week} · {phase}", expanded=week == 1):
                 st.write(task)
                 if priorities:
                     st.write(f"**Personal focus:** connect this week's work to **{priorities[(week - 1) % len(priorities)]}** where possible.")
@@ -199,16 +199,15 @@ def main():
     elif page == "Salary & progression":
         st.subheader("Salary and career progression")
         low, high = SALARY_USD[track]
-        st.metric(f"{track} illustrative US base-pay range", f"${low:,}â€“${high:,} / year")
-        st.caption("Currency: USD Â· Country: United States Â· Broad illustrative estimates only, not live salary data, a forecast or a guarantee. Actual pay varies by location, experience and employer.")
+        st.metric(f"{track} illustrative US base-pay range", f"${low:,}–${high:,} / year")
+        st.caption("Currency: USD · Country: United States · Broad illustrative estimates only, not live salary data, a forecast or a guarantee. Actual pay varies by location, experience and employer.")
         progress = pd.DataFrame({"Career stage": ["Year 1", "Year 2", "Year 3", "Year 4", "Year 5"], "Example milestone": ["Build foundations", "Complete portfolio projects", "Work more independently", "Own larger tasks", "Mentor or specialise"]})
         st.dataframe(progress, width="stretch", hide_index=True)
         st.caption("The milestones are a discussion aid, not a fixed career timeline.")
 
     st.divider()
-    st.caption("Pathwise Â· Educational Python project Â· Sample benchmarks and rules can be edited in app.py.")
+    st.caption("Pathwise · Educational Python project · Sample benchmarks and rules can be edited in app.py.")
 
 
 if __name__ == "__main__":
     main()
-
