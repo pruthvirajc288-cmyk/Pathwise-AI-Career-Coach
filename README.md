@@ -55,4 +55,3 @@ Salary examples are broad, illustrative US base-pay ranges in USD, not live data
 ## Deployment
 
 The repository is prepared for Streamlit Community Cloud. In Community Cloud, create an app from `pruthvirajc288-cmyk/Pathwise-AI-Career-Coach`, select branch `main`, and set `app.py` as the entry point. The deployment reads dependencies from `requirements.txt`. Deployment and its public URL still need to be completed and verified in the account owner's Streamlit Community Cloud workspace.
-
