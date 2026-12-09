@@ -44,7 +44,7 @@ The program uses functions rather than custom classes because each calculation i
 - `extract_resume` reads PDF or TXT bytes in memory.
 - `review_resume` checks headings, keywords and bullet points, then returns feedback.
 
-No custom class is needed for this project's current size.
+The application in `app.py` does not define a custom class. The test file defines a small `UploadedFile` helper class so TXT and PDF extraction can be tested without a browser upload. An object is an instance of a class; each test creates an `UploadedFile` object with a filename and byte content.
 
 ## 8. Modules and libraries
 
@@ -54,6 +54,7 @@ No custom class is needed for this project's current size.
 - `io.BytesIO` allows the PDF reader to process uploaded bytes in memory.
 - `pypdf` extracts text from PDF pages.
 - `unittest` checks reusable functions using Python's standard library.
+- `streamlit.testing.v1.AppTest` was used during manual UI verification to render each page and exercise the form.
 
 ## 9. Input and output
 
@@ -137,5 +138,6 @@ For the resume checklist, the score combines heading coverage (40 points), selec
 48. **How can the app be run locally?** â€” Run `python -m streamlit run app.py` in the project environment.
 49. **What is a unit test?** â€” A small check of one piece of program behavior.
 50. **How can the calculation tests be run?** â€” Run `python -m unittest test_app.py`.
+51. **Does the application define a custom class?** â€” No. The test file defines `UploadedFile` only as a helper object for checking file extraction.
 
 
