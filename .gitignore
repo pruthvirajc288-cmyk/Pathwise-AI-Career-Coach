@@ -1,0 +1,16 @@
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+env/
+.env
+.streamlit/secrets.toml
+.pytest_cache/
+.coverage
+*.pdf
+*.txt
+!.gitignore
+!requirements.txt
+!README.md
+!VIVA_PREPARATION.md
+
